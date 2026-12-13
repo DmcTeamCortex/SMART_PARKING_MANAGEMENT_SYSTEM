@@ -24,5 +24,7 @@ public interface BookingRepo extends JpaRepository<Booking,Long> {
 	//List<Booking> findByUser_UserIdOrderByCreatedAtDesc(Long userId);
 	
 	boolean existsByBookingCode(String bookingCode);
+	
+	List<Booking> findByUser_UserIdOrderByCreatedAtDesc(Long userId);
 
 }

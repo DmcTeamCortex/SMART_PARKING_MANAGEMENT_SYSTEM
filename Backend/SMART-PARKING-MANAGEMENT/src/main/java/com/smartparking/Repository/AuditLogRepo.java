@@ -18,6 +18,6 @@ public interface AuditLogRepo extends JpaRepository<AuditLog,Long> {
 
     List<AuditLog> findAllByOrderByCreatedAtDesc();
     
-    //List<AuditLog> findByEntityTypeAndEntityIdOrderByCreatedAtDesc(String entityType, Long entityId);
+    List<AuditLog> findByEntityTypeAndEntityIdOrderByCreatedAtDesc(String entityType, Long entityId);
 
 }

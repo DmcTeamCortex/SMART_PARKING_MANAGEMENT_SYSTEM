@@ -19,5 +19,5 @@ public interface PaymentRepo extends JpaRepository<Payment,Long> {
 
     boolean existsByTransactionId(String transactionId);
     
-    //Optional<Payment> findTopByBooking_BookingIdOrderByPaymentDateDesc(Long bookingId);
+    Optional<Payment> findTopByBooking_BookingIdOrderByPaymentDateDesc(Long bookingId);
 }

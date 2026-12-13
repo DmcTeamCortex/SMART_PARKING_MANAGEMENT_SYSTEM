@@ -15,9 +15,11 @@ public interface VehicleRepo extends JpaRepository<Vehicle,Long> {
 	
 	boolean existsByVehicleNumber(String vehicleNumber);
 	
-	List<Vehicle> findByVehicleType(String VehicleType);
+	List<Vehicle> findByVehicleType(String vehicleType);
 	
 	Optional<Vehicle> findByVehicleIdAndUser_UserId(Long vehicleId,Long userId);
+	
+	
 	
 
 }

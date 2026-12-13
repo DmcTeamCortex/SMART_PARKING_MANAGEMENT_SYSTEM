@@ -15,4 +15,6 @@ public interface ParkingLocationRepo extends JpaRepository<ParkingLocation,Long>
 	List<ParkingLocation>findByCreatedBy_UserId(Long userId);
 	
 	List<ParkingLocation>findByLocationNameContainingIgnoreCase(String locationName);
+	
+	List<ParkingLocation> findByLocationNameContainingIgnoreCaseAndStatus(String locationName, String status);
 }
