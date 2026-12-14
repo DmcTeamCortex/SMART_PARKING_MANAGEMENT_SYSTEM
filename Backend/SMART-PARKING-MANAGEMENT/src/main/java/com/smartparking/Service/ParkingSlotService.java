@@ -76,6 +76,8 @@ public class ParkingSlotService {
         slot.setLocation(location);
         slot.setCreatedBy(admin);
         slot.setStatus("ACTIVE");
+        
+        slot.setSlotId(null);
 
         return slotRepo.save(slot);
     }

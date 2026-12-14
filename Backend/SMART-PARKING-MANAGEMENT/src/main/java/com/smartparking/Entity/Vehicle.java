@@ -36,4 +36,7 @@ public class Vehicle {
 	
 	 @Column(name = "vehicle_name", length = 50)
 	private String vehicleName;
+	 
+	 @Column(name = "status", length = 20)
+	 private String status = "ACTIVE";
 }

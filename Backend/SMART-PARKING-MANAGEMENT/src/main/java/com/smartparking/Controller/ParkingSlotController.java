@@ -18,7 +18,7 @@ import com.smartparking.DTO.ApiResponse;
 import com.smartparking.Entity.ParkingSlot;
 import com.smartparking.Service.ParkingSlotService;
 
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
+import org.springframework.web.bind.annotation.RequestBody;
 import lombok.RequiredArgsConstructor;
 
 @RestController
@@ -67,7 +67,7 @@ public class ParkingSlotController {
 	        return ResponseEntity.ok(
 	                ApiResponse.success(
 	                        slotService.getAvailableSlots(
-	                                locationId, vehicleType, endTime, startTime)));
+	                                locationId, vehicleType, startTime, endTime)));
 	    }
 
 	    @PatchMapping("/{id}/status")

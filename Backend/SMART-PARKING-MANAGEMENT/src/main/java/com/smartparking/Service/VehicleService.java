@@ -46,9 +46,12 @@ public class VehicleService {
 	            throw new IllegalArgumentException("Vehicle type must be CAR or BIKE");
 	        }
 
+	        vehicle.setVehicleId(null);
 	        vehicle.setVehicleNumber(number);
 	        vehicle.setVehicleType(type);
+	        vehicle.setVehicleName(vehicle.getVehicleName());
 	        vehicle.setUser(user);
+	        vehicle.setStatus("ACTIVE");
 
 	        return vehicleRepo.save(vehicle);
 	    }
@@ -99,7 +102,15 @@ public class VehicleService {
 	    }
 
 	    public void deleteVehicle(Long vehicleId) {
+
 	        Vehicle vehicle = getVehicleById(vehicleId);
-	        vehicleRepo.delete(vehicle);
+
+	        if ("INACTIVE".equals(vehicle.getStatus())) {
+	            throw new IllegalArgumentException("Vehicle is already inactive");
+	        }
+
+	        vehicle.setStatus("INACTIVE");
+
+	        vehicleRepo.save(vehicle);
 	    }
 }

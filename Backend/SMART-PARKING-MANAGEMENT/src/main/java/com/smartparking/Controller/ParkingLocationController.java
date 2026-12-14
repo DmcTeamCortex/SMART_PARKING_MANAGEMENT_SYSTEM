@@ -17,7 +17,7 @@ import com.smartparking.DTO.ApiResponse;
 import com.smartparking.Entity.ParkingLocation;
 import com.smartparking.Service.ParkingLocationService;
 
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
+import org.springframework.web.bind.annotation.RequestBody;
 import lombok.RequiredArgsConstructor;
 
 @RestController

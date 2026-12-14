@@ -42,6 +42,8 @@ public class ParkingLocationService {
 	        location.setCreatedBy(admin);
 	        location.setStatus("ACTIVE");
 
+	        location.setLocationId(null);
+	        
 	        return locationRepo.save(location);
 	    }
 

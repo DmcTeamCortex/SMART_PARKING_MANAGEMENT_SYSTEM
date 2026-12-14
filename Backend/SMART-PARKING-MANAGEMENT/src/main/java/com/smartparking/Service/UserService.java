@@ -53,6 +53,38 @@ public class UserService {
         // Public registration always creates CUSTOMER
         user.setRole("CUSTOMER");
 
+        user.setUserId(null);
+        user.setCreatedAt(null);
+
+        return userRepo.save(user);
+    }
+    
+    public User registerAdmin(User user) {
+
+        if (user.getFullName() == null || user.getFullName().isBlank()) {
+            throw new IllegalArgumentException("Name is required");
+        }
+
+        if (user.getEmail() == null || user.getEmail().isBlank()) {
+            throw new IllegalArgumentException("Email is required");
+        }
+
+        if (user.getPasswordhash() == null || user.getPasswordhash().isBlank()) {
+            throw new IllegalArgumentException("Password is required");
+        }
+
+        String email = user.getEmail().trim().toLowerCase();
+
+        if (userRepo.existsByEmail(email)) {
+            throw new IllegalArgumentException("Email already registered");
+        }
+
+        user.setUserId(null);
+        user.setCreatedAt(null);
+        user.setEmail(email);
+        user.setPasswordhash(passwordEncoder.encode(user.getPasswordhash()));
+        user.setRole("ADMIN");
+
         return userRepo.save(user);
     }
 

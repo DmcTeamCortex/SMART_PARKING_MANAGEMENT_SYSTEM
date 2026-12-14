@@ -54,6 +54,10 @@ public class BookingService {
 	        Vehicle vehicle = vehicleRepo.findByVehicleIdAndUser_UserId(vehicleId, userId)
 	                .orElseThrow(() -> new IllegalArgumentException(
 	                        "Vehicle not found or does not belong to this user"));
+	        
+	        if (!"ACTIVE".equals(vehicle.getStatus())) {
+	            throw new IllegalStateException("Inactive vehicle cannot be used for booking");
+	        }
 
 	        ParkingSlot slot = slotRepo.findById(slotId)
 	                .orElseThrow(() -> new IllegalArgumentException("Slot not found"));

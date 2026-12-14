@@ -17,7 +17,7 @@ import com.smartparking.DTO.UserResponseDTO;
 import com.smartparking.Entity.User;
 import com.smartparking.Service.UserService;
 
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
+import org.springframework.web.bind.annotation.RequestBody;
 import lombok.RequiredArgsConstructor;
 
 @RestController
@@ -46,6 +46,16 @@ public class UserController {
 
 	        return ResponseEntity.status(HttpStatus.CREATED)
 	                .body(ApiResponse.success(convertToDTO(savedUser)));
+	    }
+	    
+	    @PostMapping("/admin")
+	    public ResponseEntity<ApiResponse<User>> registerAdmin(
+	            @RequestBody User user) {
+
+	        User savedUser = userService.registerAdmin(user);
+
+	        return ResponseEntity.status(HttpStatus.CREATED)
+	                .body(ApiResponse.success(savedUser));
 	    }
 
 	    // Get User By ID

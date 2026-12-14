@@ -1,8 +1,9 @@
 package com.smartparking.Config;
-
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -17,6 +18,8 @@ import com.smartparking.Service.CustomUserDetailsService;
 
 import lombok.RequiredArgsConstructor;
 
+import com.smartparking.Config.JwtAuthenticationFilter;
+
 @Configuration
 @RequiredArgsConstructor
 public class SecurityConfig {
@@ -26,13 +29,31 @@ public class SecurityConfig {
     private final PasswordEncoder passwordEncoder;
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http)
-            throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
         http
+            // Disable CSRF for REST APIs
             .csrf(csrf -> csrf.disable())
+
+            // Handle unauthorized requests
+            .exceptionHandling(ex -> ex
+                .authenticationEntryPoint((request, response, exception) -> {
+                    response.setStatus(HttpStatus.UNAUTHORIZED.value());
+                    response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+                    response.getWriter().write(
+                        "{\"status\":\"error\",\"data\":null,\"message\":\"Authentication required\"}"
+                    );
+                })
+            )
+
+            // Authorization rules
             .authorizeHttpRequests(auth -> auth
 
+            		.requestMatchers(
+                    	    "/swagger-ui/**",
+                    	    "/swagger-ui.html",
+                    	    "/v3/api-docs/**"
+                    	).permitAll()
                 // Public APIs
                 .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/users/register").permitAll()
@@ -42,14 +63,24 @@ public class SecurityConfig {
                 .requestMatchers("/api/logs/**").hasRole("ADMIN")
                 .requestMatchers("/api/locations/**").hasRole("ADMIN")
                 .requestMatchers("/api/slots/**").hasRole("ADMIN")
+                
+                .requestMatchers(HttpMethod.POST, "/api/users/admin").hasRole("ADMIN")
 
                 // All other APIs require authentication
                 .anyRequest().authenticated()
+                
+                
             )
-            .sessionManagement(session -> session
-                .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+
+            // JWT-based stateless authentication
+            .sessionManagement(session ->
+                session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             )
+
+            // Authentication provider
             .authenticationProvider(authenticationProvider())
+
+            // JWT filter
             .addFilterBefore(
                 jwtAuthenticationFilter,
                 UsernamePasswordAuthenticationFilter.class
